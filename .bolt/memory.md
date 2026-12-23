@@ -2,25 +2,28 @@
 
 ## Product intent & audience
 
-- Discord bot project (Node.js) with feature modules: owner-only commands, AI commands (via OpenRouter), Fortnite lookup, music (Spotify links, YouTube playback), suggesting a hobbyist/personal-use bot rather than a commercial product.
-- Single-instance deployment target; user runs it on Replit.
+- Discord bot (Node.js) with feature modules: owner-only commands, AI commands (OpenRouter), Fortnite lookup, music (Spotify links, YouTube playback). Hobbyist/personal-use, single-instance deployment on Replit.
+- Full feature footprint now clearer: per-server settings (welcome, log channels, automod, verification, counting, partnerships, starboard), moderation (mod logs, warnings, reports), tickets/modmail, engagement (XP levels, role rewards, giveaways, suggestions, starboard), utility (AFK, reminders, reaction/auto roles, playlists, server backups, application forms, AI chat history).
 
 ## Brand personality & voice
 
-- No explicit brand identity established yet; tone so far is casual hobbyist.
+- No explicit brand identity; casual hobbyist tone.
 
 ## Visual design & UX direction
 
-- No user-facing UI yet; interaction is via Discord commands. Any future dashboard/config UI should follow Discord-adjacent conventions.
+- Interaction is via Discord commands; no user-facing UI yet. Any future dashboard/config UI should follow Discord-adjacent conventions.
 
 ## Decisions, constraints & rationale
 
-- Secrets are loaded exclusively from environment variables (`process.env`); a `.env` file is **not** read. Required: `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`. Optional: `OWNER_ID`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `FORTNITE_API_KEY`, `SPOTIFY_CLIENT_ID`/`SPOTIFY_CLIENT_SECRET`, `YT_COOKIES`. Never hardcode these values or include them in files/memory.
-- On Replit, secrets are managed via the Secrets panel; restart required after changes for the bot to pick them up.
-- Offered (not yet accepted): adding automatic `.env` loading if the user wants file-based secrets locally.
+- Data layer: Drizzle ORM schema defined in code (~27 tables); database instantiated via built-in Supabase instance using a single migration matching the code schema exactly.
+- Row-level security enabled on all tables: bot uses a privileged connection with full access; public-facing side is read-only. Tables start empty and populate through bot usage.
+- No project code changes were needed for the database — bot picks it up automatically on next run.
+- Secrets are loaded exclusively from environment variables (`process.env`); `.env` is **not** read. Required: `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`. Optional: `OWNER_ID`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `FORTNITE_API_KEY`, `SPOTIFY_CLIENT_ID`/`SPOTIFY_CLIENT_SECRET`, `YT_COOKIES`. Never hardcode or store these values.
+- On Replit, secrets are managed via the Secrets panel; restart required after changes. Bot must be restarted to use the new database.
 
 ## Open questions & assumptions
 
-- Assumed the bot is already running from Replit; local development workflow not confirmed.
+- Assumed bot is already running from Replit; local development workflow not confirmed.
 - Whether the user wants `.env` support added is unresolved.
-- Command prefix/slash-command structure and full feature list not yet inventoried in memory.
+- Command prefix/slash-command structure not yet inventoried in memory.
+- Backups/migration strategy for the new database beyond initial creation not discussed.
