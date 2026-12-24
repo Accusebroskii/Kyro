@@ -19,7 +19,9 @@
             "envFile": "${workspaceFolder}/.env",
             "env": {
                 "NODE_ENV": "development",
-                "PORT": "8080"
+                "PORT": "8080",
+                "YTDLP_JS_RUNTIME": "node",
+                "FORCE_YTDLP_DOWNLOAD": "1"
             },
             "console": "integratedTerminal"
         }
